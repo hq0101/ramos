@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Ramos · 交互设计原型</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="titlebar">
+      <a class="brand" href="#" aria-label="Ramos 首页"><span class="brandmark">&gt;_</span><strong>xterm<span>deck</span></strong></a>
+      <span class="workspace-label">个人工作区 <span class="chevron">/</span> <b>基础设施</b></span>
+      <span class="preview-label">交互原型 · 演示数据</span>
+      <button class="icon-button" id="theme" aria-label="切换浅色主题" title="切换主题">◐</button>
+    </header>
+    <div class="layout">
+      <aside class="sidebar" aria-label="连接库">
+        <div class="sidebar-title"><h1>连接库</h1><span id="connection-count"></span></div>
+        <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索名称、地址或协议" aria-label="搜索连接"></label>
+        <button class="new-button" id="new-connection"><span>＋</span> 新建连接</button>
+        <div id="connections" class="connection-list"></div>
+        <div class="sidebar-bottom"><span class="tiny-logo">XD</span><div><strong>本地工作区</strong><small>连接配置 · 由你掌控</small></div></div>
+      </aside>
+      <main class="main">
+        <div class="tabstrip"><div id="tabs" role="tablist" aria-label="已打开会话"></div><button id="add-tab" class="icon-button" aria-label="新建会话">＋</button></div>
+        <div class="session-toolbar"><div id="session-identity"></div><div id="session-actions"></div></div>
+        <div id="stage" role="tabpanel" class="stage"></div>
+        <section id="transfers" class="transfers" hidden aria-label="传输队列">
+          <div class="transfer-heading"><h2>传输队列 <span id="transfer-count">0</span></h2><span>模拟任务，不读取或写入文件</span><button class="icon-button" id="hide-transfers" aria-label="收起传输队列">⌄</button></div>
+          <div id="transfer-list"></div>
+        </section>
+        <footer class="statusbar"><span id="connection-status"></span><span id="session-meta"></span><button id="toggle-transfers">⇅ 传输 <span id="transfer-badge">0</span></button></footer>
+      </main>
+    </div>
+  </div>
+  <dialog id="connect-dialog">
+    <form id="connect-form">
+      <div class="dialog-head"><div><p class="eyebrow">NEW CONNECTION</p><h2>把下一台设备，连接进来。</h2></div><button type="button" id="close-dialog" class="icon-button" aria-label="关闭新建连接">×</button></div>
+      <p class="dialog-description">先选择协议，再填写连接信息。此处只创建演示会话。</p>
+      <fieldset class="protocol-picker"><legend>连接协议</legend><div id="protocol-options"></div></fieldset>
+      <div class="form-grid">
+        <label class="full">连接名称<input name="name" required maxlength="60" placeholder="例如：开发服务器"></label>
+        <label>主机地址<input name="host" required maxlength="253" placeholder="192.0.2.10" autocomplete="off"></label>
+        <label>端口<input name="port" type="number" required min="1" max="65535" value="22"></label>
+        <label id="username-field">用户名<input name="username" maxlength="60" value="admin" autocomplete="off"></label>
+        <label>分组<select name="group"><option>开发环境</option><option>生产环境</option><option>网络设备</option></select></label>
+      </div>
+      <p id="protocol-help" class="form-note"></p>
+      <p class="form-note">正式连接时再选择密码或密钥；原型不收集凭据，刷新后清除新增配置。</p>
+      <div class="dialog-footer"><button type="button" id="cancel-dialog" class="button">取消</button><button type="submit" class="button primary">创建演示连接 →</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

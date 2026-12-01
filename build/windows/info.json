@@ -1,0 +1,32 @@
+{
+	"fixed": {
+		"file_version": "0.1.0",
+		"product_version": "0.1.0"
+	},
+	"info": {
+		"0409": {
+			"ProductVersion": "0.1.0",
+			"CompanyName": "hq0101",
+			"FileDescription": "Cross-platform remote connection workspace",
+			"LegalCopyright": "(c) 2026, hq0101",
+			"ProductName": "Ramos",
+			"Comments": "Cross-platform remote connection workspace"
+		},
+		"0804": {
+			"ProductVersion": "0.1.0",
+			"CompanyName": "hq0101",
+			"FileDescription": "跨平台远程连接工作台",
+			"LegalCopyright": "(c) 2026, hq0101",
+			"ProductName": "Ramos",
+			"Comments": "跨平台远程连接工作台"
+		},
+		"0404": {
+			"ProductVersion": "0.1.0",
+			"CompanyName": "hq0101",
+			"FileDescription": "跨平台遠端連線工作台",
+			"LegalCopyright": "(c) 2026, hq0101",
+			"ProductName": "Ramos",
+			"Comments": "跨平台遠端連線工作台"
+		}
+	}
+}

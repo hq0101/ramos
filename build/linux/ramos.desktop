@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Ramos
+Comment=Remote connection workspace
+Exec=ramos
+Icon=ramos
+Terminal=false
+Categories=Network;RemoteAccess;
+StartupWMClass=ramos
